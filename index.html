@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>da_creation_rf shop</title>
+<meta name="claude:search" content="A pre-launch shop for a Riffian creator brand. The star is a mug you personalise live: type a first name and it appears on the mug in the brand's handwritten font. Visitors can also add die-cut stickers, A4 posters, notebooks and a Riffian Bride wedding planner to a bag and reserve them for free, with no payment, by leaving a name and contact. Tomato red, blush pink and vanilla, with disco-ball heart and teapot stickers.">
+<meta name="description" content="Riffian mugs with your name, stickers, posters and the Riffian Bride planner. Reserve yours now, pay later.">
+<meta property="og:title" content="da_creation_rf · your name, on your atay mug">
+<meta property="og:description" content="Riffian mugs with your name, stickers, posters and the Riffian Bride planner. Reserve now, pay later.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#FEF4D6,#2A0D12);--tile:light-dark(#FFFAEC,#381419);--blush:light-dark(#F9D5E0,#4B1C25);
+--red:light-dark(#C42B34,#F2666F);--wine:light-dark(#6B1A22,#FBE7DA);--pink:light-dark(#C66A78,#F2A5B1);--on-red:#FEF4D6;--rule:light-dark(#EBD9B8,#55222b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--page);color:var(--wine);font:17px/1.55 "Josefin Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Gochi Hand",cursive;font-weight:400;line-height:1.02;margin:0;color:var(--red)}
+img{display:block;max-width:100%}button,input,textarea{font:inherit;color:inherit}
+a{color:var(--red)}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:999px;background:var(--red);color:var(--on-red);font:700 17px/1 "Josefin Sans";text-decoration:none;cursor:pointer}
+.b:hover{filter:brightness(1.07)}
+.b.ghost{background:transparent;color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.b[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.strip{background:var(--blush);text-align:center;font-size:14px;padding:8px 16px}
+.top{position:sticky;top:0;z-index:30;background:var(--page);border-bottom:1px solid var(--rule)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:"Gochi Hand",cursive;font-size:28px;color:var(--red);text-decoration:none}
+.nav{display:flex;gap:26px}.nav a{color:var(--wine);text-decoration:none;font-weight:600;font-size:15px}.nav a:hover{color:var(--red)}
+.top .w{gap:10px}.logo{margin-right:auto;white-space:nowrap}@media(max-width:420px){.top .logo{font-size:22px}.lang{padding:0 8px}.bag{padding:0 12px}}
+.lang{min-height:44px;border:0;border-radius:999px;background:var(--blush);padding:0 12px;font-weight:700;font-size:14px;color:var(--wine);cursor:pointer}
+.bag{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--blush);cursor:pointer;font-weight:700;font-size:15px}
+.bag i{font-style:normal;min-width:22px;height:22px;border-radius:11px;background:var(--red);color:var(--on-red);font-size:12px;line-height:22px;text-align:center;padding:0 6px}
+.bag.bump i{animation:bump .45s}@keyframes bump{40%{transform:scale(1.45)}}
+@media(max-width:860px){.nav{display:none}}
+</style>
+<div class="strip">Pre-launch: reserve now, pay only when orders open.</div>
+<header class="top"><div class="w">
+  <a class="logo" href="#top">da_creation_rf</a>
+  <nav class="nav" aria-label="Sections"><a href="#mug">The mug</a><a href="#stickers">Stickers</a><a href="#posters">Posters</a><a href="#notebooks">Notebooks</a><a href="#bride">Riffian Bride</a></nav>
+  <select class="lang" id="lang" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option><option value="de">DE</option><option value="nl">NL</option></select>
+  <button class="bag" id="bagBtn" aria-label="Open your bag">Bag <i id="count">0</i></button>
+</div></header>
+
+<style>
+.hero{padding:30px 0 70px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:'stage title' 'stage panel';column-gap:48px;row-gap:0;align-items:end}
+.hero .ttl{grid-area:title}.hero .stg{grid-area:stage;align-self:center}.hero .panel{grid-area:panel;align-self:start}
+.hero h1{font-size:clamp(46px,7.6vw,92px);color:var(--wine);margin-bottom:14px}
+.hero .lead{max-width:34ch;margin:0 0 26px;font-size:18px}
+.stage{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:1/1;background:#EDEAE6}
+.stage img{width:100%;height:100%;object-fit:cover}
+.nameOn{position:absolute;left:39%;top:85.6%;transform:translate(-50%,-50%);white-space:nowrap;font-family:"Gochi Hand",cursive;color:#C42B34;line-height:1;pointer-events:none;display:flex}
+.nameOn span{display:inline-block}
+.nameOn span:nth-child(odd){transform:translateY(2%) rotate(-3deg)}.nameOn span:nth-child(even){transform:translateY(-2%) rotate(3deg)}
+.nameOn.ph{opacity:.28}
+.one{margin:12px 0 0;font-size:14px;color:var(--pink);font-weight:600}
+.sides{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sides button{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--blush);cursor:pointer;font-weight:600;font-size:15px}
+.sides button[aria-pressed=true]{background:var(--wine);color:var(--page)}
+.panel{display:grid;gap:14px}
+.fld{display:grid;gap:6px}
+.fld label{font-weight:700;font-size:15px}
+.fld .row{display:flex;justify-content:space-between;font-size:14px;color:var(--pink)}
+.name{min-height:64px;border:2px solid var(--rule);border-radius:20px;padding:0 20px;background:var(--tile);font:400 30px "Gochi Hand",cursive;color:var(--red);text-transform:uppercase;letter-spacing:.02em}
+.name::placeholder{color:var(--pink);opacity:.6}
+.name:focus{border-color:var(--red);outline:none}
+.price{font-family:"Gochi Hand",cursive;font-size:44px;color:var(--red);line-height:1}
+.price small{font:600 15px "Josefin Sans";color:var(--pink)}
+.buy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.qty{display:flex;align-items:center;border-radius:999px;background:var(--blush)}
+.qty button{width:46px;height:54px;border:0;background:none;font-size:22px;cursor:pointer}
+.qty output{min-width:22px;text-align:center;font-weight:700}
+.facts{display:grid;gap:6px;margin:4px 0 0;padding:0;list-style:none;font-size:15px}
+.facts li{display:flex;gap:10px}.facts li::before{content:"♡";color:var(--red)}
+@media(max-width:900px){.hero{padding-top:20px}.hero .w{grid-template-columns:1fr;grid-template-areas:'title' 'stage' 'panel';row-gap:18px}.hero h1{font-size:clamp(42px,12vw,64px);margin-bottom:6px}.hero .lead{margin:0}}
+</style>
+<section class="hero" id="top"><div class="w" id="mug">
+  <div class="ttl"><h1>Your name, on your atay mug.</h1><p class="lead">Type it below and watch it appear, written in my handwriting, under the disco heart.</p></div>
+  <div class="stg">
+    <div class="stage" id="stage">
+      <img id="mugImg" src="img/cv-heart.jpg" alt="White mug with pink handle, disco heart with the yaz symbol, teapot, figs, mint and a glass of tea">
+      <div class="nameOn ph" id="nameOn" aria-hidden="true"></div>
+      <div class="glints" id="glints" aria-hidden="true"></div>
+    </div>
+    <p class="one">One mug, two printed sides: see each side below.</p>
+    <div class="sides" role="group" aria-label="Views of the same mug">
+      <button aria-pressed="true" data-v="heart">Back · your name</button>
+      <button aria-pressed="false" data-v="woman">Front · Riffian woman</button>
+      <button aria-pressed="false" data-v="side">Side view</button>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="fld">
+      <label for="heroName">First name</label>
+      <input class="name" id="heroName" maxlength="12" placeholder="Mimount" autocomplete="off" spellcheck="false">
+      <div class="row"><span>Leave it empty for a mug without a name</span><span id="chars">0/12</span></div>
+    </div>
+    <div class="price"><span id="heroPrice">25 €</span> <small id="priceNote">add a name for 3 € more</small></div>
+    <div class="buy">
+      <div class="qty"><button id="qm" aria-label="One less">−</button><output id="qv">1</output><button id="qp" aria-label="One more">+</button></div>
+      <button class="b" id="heroAdd">Reserve this mug</button>
+    </div>
+    <ul class="facts"><li>One mug with two printed sides: Riffian woman on the front, the disco heart and your name on the back</li><li>Pink handle and pink inside</li><li>Free to reserve, you pay when orders open</li></ul>
+  </div>
+</div></section>
+
+<style>
+.blk{padding:66px 0}
+.hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px;margin-bottom:24px}
+.hd h2{font-size:clamp(40px,5.6vw,64px)}
+.hd p{margin:0;max-width:40ch}
+.deal{display:inline-block;background:var(--red);color:var(--on-red);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.packs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.pk{background:var(--page);border-radius:22px;padding:14px 16px;display:grid;gap:2px;align-content:start}
+.pk b{font:400 34px/1 "Gochi Hand",cursive;color:var(--red)}
+.pk span{font-size:14px}
+.pk.hot{background:var(--red);color:var(--on-red)}.pk.hot b{color:var(--on-red)}
+.pk.hot .b{margin-top:8px;min-height:44px;font-size:14px;background:var(--on-red);color:#C42B34}
+@media(max-width:760px){.packs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.st{position:relative;background:var(--tile);border-radius:24px;padding:14px 12px 12px;display:grid;gap:8px;justify-items:center;text-align:center}
+.st img{width:100%;aspect-ratio:1/1;object-fit:contain}
+.st b{font-family:"Gochi Hand",cursive;font-weight:400;font-size:22px;color:var(--red);line-height:1}
+.st .add{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:22px;border:0;background:var(--red);color:var(--on-red);font-size:26px;line-height:1;cursor:pointer}
+.st .n{font-size:13px;color:var(--pink);font-weight:700;min-height:1em}
+.st.pop img{animation:wig .5s}@keyframes wig{30%{transform:rotate(-8deg) scale(1.08)}60%{transform:rotate(6deg)}}
+@media(max-width:900px){.stk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.stk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="mq" aria-hidden="true"><div class="mqt" id="mqt"><span>riffian at heart ✦ atay o'clock ✦ wayaw ata ✦ mlih ✦ arif ✦ made with love, from a rif heart ✦ </span><span>riffian at heart ✦ atay o'clock ✦ wayaw ata ✦ mlih ✦ arif ✦ made with love, from a rif heart ✦ </span></div></div>
+<section class="blk" id="stickers" style="background:var(--blush)"><div class="w">
+  <div class="sk">
+    <button class="collage" id="openStk" aria-label="See all six stickers">
+      <img src="img/coeur-disco-yaz.png" alt="" style="left:30%;top:4%;width:44%;transform:rotate(-6deg)">
+      <img src="img/riffian-woman.png" alt="" style="left:0;top:38%;width:46%;transform:rotate(-10deg)">
+      <img src="img/wayaw-ata.png" alt="" style="right:0;top:34%;width:44%;transform:rotate(8deg)">
+      <img src="img/atay-theiere-disco.png" alt="" style="left:6%;bottom:0;width:36%;transform:rotate(6deg)">
+      <img src="img/mlih.png" alt="" style="left:38%;bottom:4%;width:30%;transform:rotate(-4deg)">
+      <img src="img/arif.png" alt="" style="right:2%;bottom:2%;width:30%;transform:rotate(10deg)">
+      <span class="peek">See all 6</span>
+    </button>
+    <div>
+      <h2>Stickers</h2>
+      <p>Die-cut vinyl, for your laptop, phone or water bottle. Six designs, mix them as you like.</p>
+      <ul class="pl">
+        <li><span>One sticker</span><b>2.50 €</b></li>
+        <li><span>Any 3</span><b>6 €</b></li>
+        <li><span>All 6</span><b>10 €</b></li>
+        <li><span>Each, with a mug, poster, notebook or the planner</span><b>1.50 €</b></li>
+      </ul>
+      <button class="b" id="openStk2">Choose my stickers</button>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.sk h2{font-size:clamp(44px,6vw,70px);margin-bottom:10px}
+.sk p{max-width:40ch}
+.collage{position:relative;aspect-ratio:1/1;border:0;padding:0;background:var(--page);border-radius:34px;cursor:pointer;overflow:hidden}
+.collage img{position:absolute;filter:drop-shadow(0 10px 14px rgba(107,26,34,.18));transition:transform .3s}
+.collage:hover img{transform:scale(1.04)}
+.peek{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--wine);color:var(--page);border-radius:999px;padding:10px 20px;font-weight:700;font-size:15px;opacity:0;transition:opacity .2s}
+.collage:hover .peek,.collage:focus-visible .peek{opacity:1}
+.pl{list-style:none;padding:0;margin:18px 0 22px;display:grid}
+.pl li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px dashed var(--pink);padding:10px 0}
+.pl b{font:400 30px/1 "Gochi Hand",cursive;color:var(--red);white-space:nowrap;flex:none}
+@media(max-width:860px){.sk{grid-template-columns:1fr;gap:22px}}
+.pc .im{border:0;padding:0;cursor:pointer;display:block;width:100%}
+ .pc .im.nbk{background:var(--tile);overflow:hidden}
+.nbk .cov,.nbk .bk{position:absolute;top:13%;width:58%;aspect-ratio:1275/1650;border-radius:3px 12px 12px 3px;overflow:hidden;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.nbk .cov{left:17%;transform:rotate(-4deg);box-shadow:0 18px 30px rgba(107,26,34,.28);z-index:2}
+.nbk .bk{left:27%;transform:rotate(5deg);box-shadow:0 12px 24px rgba(107,26,34,.2);z-index:1}
+.nbk .cov::before{content:"";position:absolute;left:3%;top:2%;bottom:2%;width:7%;z-index:2;background:repeating-linear-gradient(to bottom,transparent 0 5px,#3b2a2c 5px 9px,transparent 9px 14px);border-radius:4px;filter:drop-shadow(1px 1px 0 rgba(255,255,255,.4))}
+.nbk img{width:100%;height:100%;object-fit:cover}
+.nbk:hover .cov{transform:rotate(-7deg) translate(-10%,-3%)}.nbk:hover .bk{transform:rotate(9deg) translate(16%,2%)}
+.zoom{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);background:var(--wine);color:var(--page);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;opacity:0;transition:opacity .2s;white-space:nowrap}
+.pc .im:hover .zoom,.pc .im:focus-visible .zoom{opacity:1}
+.pd{width:min(980px,calc(100% - 24px))}
+.pdg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:0 24px 26px}
+.pdm{border-radius:24px;overflow:hidden;background:var(--tile);aspect-ratio:4/5;display:grid;place-items:center}
+.pdm img{width:100%;height:100%;object-fit:contain}
+.pdt{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pdt button{width:64px;height:78px;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--tile)}
+.pdt button[aria-pressed=true]{border-color:var(--red)}
+.pdt img{width:100%;height:100%;object-fit:cover}
+.pdi h2{font-size:clamp(38px,5vw,54px)}
+.pdp{font:400 40px/1 "Gochi Hand",cursive;color:var(--red);margin:10px 0}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:16px 0 22px;padding:14px 0;border-top:1px dashed var(--pink);border-bottom:1px dashed var(--pink)}
+.spec dt{font-weight:700}.spec dd{margin:0}
+@media(max-width:760px){.pdg{grid-template-columns:1fr;gap:16px;padding:0 16px 20px}}
+.flipv{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#2A0D12;color:#FEF4D6;display:none;flex-direction:column}
+.flipv[open]{display:flex}
+.flipv::backdrop{background:#2A0D12}
+.fh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 20px 6px}
+.fh h2{color:#FEF4D6;font-size:clamp(30px,4vw,44px)}.fh p{margin:4px 0 0;opacity:.75;font-size:15px}
+.fbadge{display:inline-block;margin:8px 0 2px!important;background:#F2A5B1;color:#2A0D12;border-radius:999px;padding:6px 14px;font-weight:700;opacity:1!important}
+.fpage::after{content:"PREVIEW";position:absolute;top:14px;right:-8px;z-index:3;background:#C42B34;color:#FEF4D6;font:700 12px/1 "Josefin Sans";letter-spacing:.14em;padding:7px 12px;border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.fh .x{background:rgba(254,244,214,.14);color:#FEF4D6}
+.fstage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:18px;padding:8px 12px}
+.fpage{height:100%;max-height:100%;aspect-ratio:1167/1656;max-width:calc(100vw - 150px);position:relative;perspective:1600px}
+.fpage img{width:100%;height:100%;object-fit:contain;border-radius:6px 12px 12px 6px;box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.05);background:#fff;transform-origin:left center}
+.fpage img.out-next{animation:oN .28s ease-in forwards}.fpage img.in-next{animation:iN .32s ease-out}
+.fpage img.out-prev{animation:oP .28s ease-in forwards}.fpage img.in-prev{animation:iP .32s ease-out}
+@keyframes oN{to{transform:rotateY(-35deg) translateX(-6%);opacity:0}}@keyframes iN{from{transform:translateX(6%);opacity:0}}
+@keyframes oP{to{transform:translateX(6%);opacity:0}}@keyframes iP{from{transform:rotateY(-35deg) translateX(-6%);opacity:0}}
+.fnav{flex:none;width:52px;height:52px;border-radius:26px;border:0;background:#FEF4D6;color:#C42B34;font-size:32px;line-height:1;cursor:pointer}
+.fnav:disabled{opacity:.25;cursor:default}
+.fthumbs{display:flex;gap:8px;justify-content:safe center;padding:6px 12px;overflow-x:auto}
+.fthumbs button{flex:none;width:44px;height:62px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;opacity:.6;background:#fff}
+.fthumbs button[aria-current=true]{border-color:#F2A5B1;opacity:1}
+.fthumbs img{width:100%;height:100%;object-fit:cover}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;padding:8px 16px 18px}
+.fbar span{font-weight:700;opacity:.8}
+.fbar .b{background:#FEF4D6;color:#C42B34}
+@media(max-width:560px){.fstage{gap:0;padding:4px}.fpage{max-width:calc(100vw - 16px)}.fnav{position:absolute;z-index:3;width:44px;height:44px;opacity:.92}#fPrev{left:6px}#fNext{right:6px}.fstage{position:relative}}
+dialog.cat{border:0;padding:0;border-radius:30px;background:var(--page);color:var(--wine);width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 24px)}
+dialog.cat::backdrop{background:rgba(42,13,18,.55)}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 6px;position:sticky;top:0;background:var(--page);z-index:2}
+.ch h2{font-size:38px}
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:8px 20px 16px}
+.g6{border:2px solid transparent;border-radius:22px;background:var(--tile);padding:10px;display:grid;gap:4px;justify-items:center;cursor:pointer;font:inherit;color:inherit}
+.g6 img{width:100%;aspect-ratio:1/1;object-fit:contain}
+.g6 b{font:400 21px/1 "Gochi Hand",cursive;color:var(--red)}
+.g6[aria-pressed=true]{border-color:var(--red);background:var(--blush)}
+.pickf{padding:6px 20px 22px;display:grid;gap:10px;border-top:1px solid var(--rule)}
+.pickf label{font-weight:700;font-size:14px}
+.pickf select{min-height:52px;border:2px solid var(--rule);border-radius:16px;padding:0 14px;background:var(--tile);font-size:16px;color:var(--wine)}
+.pickf .sel{display:grid;gap:8px}
+.pickf .all{background:var(--blush);border-radius:16px;padding:12px 14px;font-size:15px}
+.pickf .foot2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+.pickf .foot2 b{font:400 36px/1 "Gochi Hand",cursive;color:var(--red)}
+.pickf small{color:var(--pink)}
+@media(max-width:560px){.grid6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<dialog class="cat" id="stkDlg" aria-labelledby="stkTitle">
+  <div class="ch"><h2 id="stkTitle">Choose your stickers</h2><button class="x" id="closeStk" aria-label="Close">✕</button></div>
+  <div class="grid6" id="grid6"></div>
+  <form class="pickf" id="pickForm" method="dialog">
+    <label for="pk">How many?</label>
+    <select id="pk">
+      <option value="1">One sticker · 2.50 €</option>
+      <option value="3" selected>Any 3 · 6 €</option>
+      <option value="6">All 6 · 10 €</option>
+    </select>
+    <div class="sel" id="picks"></div>
+    <small>With a mug, poster, notebook or the planner in your bag, each sticker drops to 1.50 €.</small>
+    <div class="foot2"><b id="pkPrice">6 €</b><button class="b" type="submit" id="pkAdd">Add to bag</button></div>
+  </form>
+</dialog>
+
+<style>
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pc{display:grid;gap:10px;align-content:start}
+.pc .im{position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden;background:var(--tile)}
+.pc .im img{width:100%;height:100%;object-fit:contain;transition:opacity .3s}
+.pc .im .alt{position:absolute;inset:0;opacity:0}
+.pc .im:hover .alt{opacity:1}
+.pc h3{font-size:30px}
+.pc .meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pc .meta span{font-weight:700}
+.pc .b{min-height:46px;padding:0 20px;font-size:15px}
+.pc p{margin:0;font-size:15px}
+@media(max-width:760px){.pr{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pc h3{font-size:24px}.pc .meta{flex-direction:column;align-items:stretch}}
+</style>
+<section class="blk" id="posters"><div class="w">
+  <div class="hd"><h2>Posters</h2><p>A4 prints for your room, your kitchen or a friend's new flat. 14 € each.</p></div>
+  <div class="pr" id="posterGrid"></div>
+</div></section>
+
+<section class="blk" id="notebooks" style="padding-top:10px"><div class="w">
+  <div class="hd"><h2>Notebooks</h2><p>Spiral notebooks with lined pages. The price comes soon, reserve yours to be first in line.</p></div>
+  <div class="pr" id="nbGrid"></div>
+</div></section>
+
+<style>
+.bride{background:var(--red);color:var(--on-red);padding:76px 0}
+.bride .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:46px;align-items:center}
+.bride h2{color:var(--on-red);font-size:clamp(44px,6vw,72px);margin-bottom:12px}
+.bride p{max-width:46ch}
+.fan{position:relative;aspect-ratio:1/1}
+.fan img{position:absolute;width:54%;border-radius:10px;box-shadow:0 20px 40px rgba(60,0,8,.35);background:#fff}
+.fan .a{left:0;top:13%;transform:rotate(-8deg)}.fan .c{right:0;top:13%;transform:rotate(8deg)}.fan .m{left:23%;top:3%;z-index:2}
+.opts{display:grid;gap:10px;margin:22px 0}
+.opt{display:flex;align-items:center;gap:14px;border-radius:20px;padding:14px 18px;background:rgba(254,244,214,.12);cursor:pointer}
+.opt:has(input:checked){background:var(--on-red);color:#6B1A22}
+.opt input{width:20px;height:20px;accent-color:#6B1A22;flex:none}
+.opt span{flex:1}.opt small{display:block;opacity:.8}
+.opt em{font:400 30px "Gochi Hand",cursive;font-style:normal}
+.bride .b{background:var(--on-red);color:#C42B34}
+.brb{display:flex;flex-wrap:wrap;gap:10px}.bride .b.ghost2{background:transparent;color:var(--on-red);box-shadow:inset 0 0 0 2px var(--on-red)}
+.fan{cursor:pointer}
+@media(max-width:900px){.bride .w{grid-template-columns:1fr}.fan{max-width:440px;width:100%;margin:0 auto}}
+</style>
+<section class="bride" id="bride"><div class="w">
+  <div class="fan" aria-hidden="true"><img class="a" src="img/bride-guests.jpg" alt="" loading="lazy"><img class="c" src="img/bride-verse.jpg" alt="" loading="lazy"><img class="m" src="img/bride-cover.jpg" alt="" loading="lazy"></div>
+  <div>
+    <h2>The Riffian Bride planner</h2>
+    <p>A 32-page planner for big Riffian weddings, as a printed notebook or a file: a guest list with one line per family, the henna night, all your looks, budget and payments, seating plan, the big day hour by hour, and the verse and dua for newlyweds.</p>
+    <div class="opts" role="radiogroup" aria-label="Planner version">
+      <label class="opt"><input type="radio" name="bv" value="book" checked><span>The printed planner<small>spiral-bound A5 notebook, 32 pages, shipped to you</small></span><em>30 €</em></label>
+      <label class="opt"><input type="radio" name="bv" value="pdf"><span>Printable PDF<small>A5, print it at home</small></span><em>10 €</em></label>
+      <label class="opt"><input type="radio" name="bv" value="ipad"><span>iPad version<small>clickable tabs, for GoodNotes</small></span><em>12 €</em></label>
+    </div>
+    <div class="brb"><button class="b" id="addBride">Reserve the planner</button><button class="b ghost2" id="openFlip">Preview some pages</button></div>
+  </div>
+</div></section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:0;padding:0;list-style:none;counter-reset:s}
+.how li{counter-increment:s;border-top:3px solid var(--red);padding-top:16px}
+.how li::before{content:counter(s);font:400 54px/1 "Gochi Hand",cursive;color:var(--pink)}
+.how h3{font-size:30px;margin:6px 0}
+.how p{margin:0}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+.faq details{border-bottom:1px solid var(--rule);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--red);font-size:26px;line-height:.8}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:10px 0 0;max-width:62ch}
+</style>
+<section class="blk" style="background:var(--blush)"><div class="w">
+  <div class="hd"><h2>How reserving works</h2></div>
+  <ol class="how">
+    <li><h3>Fill your bag</h3><p>Write your name on the mug, add stickers, posters, a notebook or the planner.</p></li>
+    <li><h3>Reserve for free</h3><p>Leave your first name and your Instagram, TikTok or email. Nothing to pay today.</p></li>
+    <li><h3>Hear from me first</h3><p>When orders open, I message you to confirm your order, delivery and payment.</p></li>
+  </ol>
+</div></section>
+
+<section class="blk faq"><div class="w" style="max-width:820px">
+  <div class="hd"><h2>Questions</h2></div>
+  <details><summary>Do I pay anything now?</summary><p>No. Reserving is free. I contact you when orders open, and you decide then.</p></details>
+  <details><summary>Which names fit on the mug?</summary><p>Any first name up to 12 letters. It's written in capitals in my handwriting, under the disco heart.</p></details>
+  <details><summary>Do you deliver outside France?</summary><p>Write your city and country in the reservation and I'll tell you what's possible.</p></details>
+  <details><summary>How do I get the Riffian Bride planner?</summary><p>The printed planner is a spiral-bound notebook that I send to you. The printable and iPad versions are files I send you once your order is confirmed.</p></details>
+  <details><summary>How do sticker prices work?</summary><p>2.50 € for one, 6 € for any 3, 10 € for all 6. If your bag also has a mug, a poster, a notebook or the planner, every sticker is 1.50 €. The bag always applies the best price for you.</p></details>
+  <details><summary>Can I make a gift box?</summary><p>Yes. Put everything in your bag and add “gift” in the note, I'll wrap it together.</p></details>
+</div></section>
+
+<style>
+.foot{background:var(--wine);color:var(--page);padding:54px 0 90px}
+.foot .w{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+.foot .logo{color:var(--page);font-size:36px}
+.foot p{margin:6px 0 0;opacity:.85}
+.foot h3{color:var(--page);font-size:24px;margin-bottom:8px}
+.foot a{color:var(--page);display:block;padding:4px 0;text-decoration:none}
+.foot a:hover{text-decoration:underline}
+@media(max-width:760px){.foot .w{grid-template-columns:1fr}}
+</style>
+<footer class="foot"><div class="w">
+  <div><a class="logo" href="#top">da_creation_rf</a><p>Made with love, from a rif heart.</p></div>
+  <div><h3>Shop</h3><a href="#mug">The mug</a><a href="#stickers">Stickers</a><a href="#posters">Posters</a><a href="#bride">Riffian Bride</a></div>
+  <div><h3>Say salam</h3><a href="https://www.tiktok.com/@r1f1a">TikTok @r1f1a</a><a href="https://www.instagram.com/da_creation_rf/">Instagram @da_creation_rf</a></div>
+</div></footer>
+
+<style>
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:25;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--wine);color:var(--page);border-radius:999px;padding:8px 8px 8px 22px;box-shadow:0 12px 30px rgba(60,0,8,.3);transform:translateY(140%);transition:transform .3s}
+.dock.on{transform:none}
+.dock b{font-weight:700}
+.dock .b{min-height:46px;background:var(--page);color:#C42B34}
+@media(max-width:860px){.dock{display:flex}}
+.veil{position:fixed;inset:0;z-index:40;background:rgba(42,13,18,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:41;background:var(--page);display:flex;flex-direction:column;overflow-y:auto;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:861px){.sheet{top:0;right:0;bottom:0;width:430px;transform:translateX(105%)}}
+@media(max-width:860px){.sheet{left:0;right:0;bottom:0;max-height:92dvh;border-radius:28px 28px 0 0;transform:translateY(105%)}}
+.sheet.on{transform:none}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 10px;position:sticky;top:0;background:var(--page);z-index:1}
+.sh h2{font-size:36px}
+.x{width:44px;height:44px;border-radius:22px;border:0;background:var(--blush);font-size:20px;cursor:pointer}
+.lines{display:grid;gap:10px;padding:4px 20px 14px}
+.ln{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center}
+.ln img{width:60px;height:60px;border-radius:14px;object-fit:cover;background:var(--tile)}
+.ln b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.ln small{color:var(--pink)}
+.lq{display:flex;align-items:center;gap:2px;border-radius:999px;background:var(--blush)}
+.lq button{width:36px;height:36px;border:0;background:none;font-size:18px;cursor:pointer}
+.empty{padding:24px 20px 30px;text-align:center}
+.empty h3{font-size:30px;margin-bottom:6px}
+.sum{padding:14px 20px;border-top:1px solid var(--rule);display:grid;gap:6px}
+.sum div{display:flex;justify-content:space-between}
+.sum .tot{font:400 32px "Gochi Hand",cursive;color:var(--red)}
+.sum small{color:var(--pink)}
+.rf{display:grid;gap:8px;padding:6px 20px 24px}
+.rf p{margin:0 0 4px;font-size:15px;background:var(--blush);border-radius:16px;padding:12px 14px}
+.rf label{font-weight:700;font-size:14px;margin-top:4px}
+.rf input,.rf textarea{min-height:50px;border:2px solid var(--rule);border-radius:16px;padding:10px 14px;background:var(--tile);font-size:16px}
+.rf textarea{min-height:70px;resize:vertical}
+.rf input:focus,.rf textarea:focus{border-color:var(--red);outline:none}
+.rf .err{color:var(--red);font-size:14px;min-height:1.2em;margin:0}
+.rf .b{margin-top:6px}
+.done,.fall{display:none;padding:10px 20px 30px;text-align:center;gap:12px}
+.done.on,.fall.on{display:grid}
+.done h3{font-size:40px}
+.fall{text-align:left}
+.toast{position:fixed;left:50%;top:76px;z-index:50;opacity:0;visibility:hidden;transform:translate(-50%,-12px);transition:opacity .25s,transform .25s,visibility .25s;background:var(--wine);color:var(--page);border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;white-space:nowrap}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+</style>
+<dialog class="cat pd" id="pdDlg" aria-labelledby="pdTitle">
+  <div class="ch"><span></span><button class="x" id="closePd" aria-label="Close">✕</button></div>
+  <div class="pdg">
+    <div><div class="pdm"><img id="pdImg" alt=""></div><div class="pdt" id="pdThumbs"></div></div>
+    <div class="pdi">
+      <h2 id="pdTitle"></h2><div class="pdp" id="pdPrice"></div><p id="pdDesc"></p>
+      <dl class="spec" id="pdSpec"></dl>
+      <div class="buy"><div class="qty"><button id="pdm" aria-label="One less">−</button><output id="pdq">1</output><button id="pdp" aria-label="One more">+</button></div><button class="b" id="pdAdd">Add to bag</button></div>
+    </div>
+  </div>
+</dialog>
+<dialog class="flipv" id="flipDlg" aria-labelledby="flipTitle">
+  <div class="fh"><div><h2 id="flipTitle">Flip through the planner</h2><p class="fbadge">Preview only: 12 of the 32 pages</p><p>This is not the full planner. The other pages stay a surprise until yours arrives.</p></div><button class="x" id="closeFlip" aria-label="Close">✕</button></div>
+  <div class="fstage">
+    <button class="fnav" id="fPrev" aria-label="Previous page">‹</button>
+    <div class="fpage" id="fpage"><img id="pgA" alt="Planner page"></div>
+    <button class="fnav" id="fNext" aria-label="Next page">›</button>
+  </div>
+  <div class="fthumbs" id="fThumbs"></div>
+  <div class="fbar"><span id="fCount"></span><button class="b" id="flipAdd">Reserve the printed planner · 30 €</button></div>
+</dialog>
+<div class="dock" id="dock"><span><b id="dockN">0 items</b> · <span id="dockT">0 €</span></span><button class="b" id="dockBtn">View bag</button></div>
+<div class="veil" id="veil"></div>
+<aside class="sheet" id="sheet" aria-label="Your bag" aria-hidden="true">
+  <div class="sh"><h2>Your bag</h2><button class="x" id="closeBag" aria-label="Close your bag">✕</button></div>
+  <div class="lines" id="lines"></div>
+  <div class="sum" id="sum">
+    <div><span>Subtotal</span><span id="sub">0 €</span></div>
+    <div id="discRow" hidden><span id="discLbl">Sticker pack price</span><span id="disc"></span></div>
+    <div class="tot"><span>Total</span><span id="tot">0 €</span></div>
+    <small id="tba" hidden>Notebook price comes soon and isn't in the total yet.</small>
+  </div>
+  <form class="rf" id="resForm" novalidate>
+    <p>Nothing to pay today. Leave your details and I'll message you first when orders open.</p>
+    <label for="rName">Your first name</label><input id="rName" name="name" autocomplete="given-name">
+    <label for="rContact">Instagram, TikTok or email</label><input id="rContact" name="contact" placeholder="@yourname or you@mail.com" autocomplete="email">
+    <label for="rCity">City (optional)</label><input id="rCity" name="city" autocomplete="address-level2">
+    <label for="rNote">Note (optional)</label><textarea id="rNote" name="note" placeholder="It's a gift, a question…"></textarea>
+    <p class="err" id="err" role="alert"></p>
+    <button class="b" id="reserve" type="submit">Reserve my bag</button>
+  </form>
+  <div class="done" id="done"><h3>Reserved ♡</h3><p>Thank you! I'll message you as soon as orders open.</p><button class="b ghost" id="share" type="button">Send the shop to a friend</button></div>
+  <div class="fall" id="fall"><p>Your reservation couldn't be sent from this page. Copy it and send it to me in a message, it works the same.</p><button class="b" id="copy" type="button">Copy my reservation</button><a class="b ghost" href="https://ig.me/m/da_creation_rf">Message me on Instagram</a><a class="b ghost" href="https://www.tiktok.com/@r1f1a">TikTok @r1f1a</a></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<form name="reservations" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="name"><input name="contact"><input name="city"><textarea name="order"></textarea><input name="total"><input name="lang"><textarea name="note"></textarea></form>
+
+<style>
+/* ---------- wow layer ---------- */
+.stage{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;will-change:transform}
+.glints{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+.glints i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,240,245,.8) 25%,transparent 70%);opacity:0;animation:glint var(--d) ease-in-out var(--dl) infinite}
+@keyframes glint{0%,100%{opacity:0;transform:scale(.3)}45%{opacity:.9;transform:scale(1)}60%{opacity:0;transform:scale(.6)}}
+.nameOn span.nw{animation:drop .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-120%) rotate(-25deg) scale(1.6)}}
+.mq{background:var(--red);color:var(--on-red);overflow:hidden;padding:14px 0;transform:rotate(-1.2deg);margin:-6px -10px;position:relative;z-index:2}
+.mqt{display:flex;width:max-content;font:400 34px/1 "Gochi Hand",cursive;white-space:nowrap;will-change:transform}
+.mqt span{padding-right:20px}
+.collage img{translate:0 0;animation:bob var(--bd,5s) ease-in-out infinite;transition:scale .35s cubic-bezier(.3,1.5,.5,1),translate .35s}
+.collage img:nth-child(1){--bd:5.2s}.collage img:nth-child(2){--bd:6.1s}.collage img:nth-child(3){--bd:5.6s}.collage img:nth-child(4){--bd:6.6s}.collage img:nth-child(5){--bd:4.8s}.collage img:nth-child(6){--bd:5.9s}
+@keyframes bob{50%{translate:0 -10px}}
+.collage:hover img{animation-play-state:paused;scale:1.08}
+.collage:hover img:nth-child(1){translate:0 -14px}.collage:hover img:nth-child(2){translate:-14px 0}.collage:hover img:nth-child(3){translate:14px 0}
+.collage:hover img:nth-child(4){translate:-10px 10px}.collage:hover img:nth-child(6){translate:10px 10px}
+.g6{transition:transform .2s cubic-bezier(.3,1.5,.5,1)}.g6:hover{transform:rotate(-2deg) scale(1.04)}.g6:active{transform:scale(.95)}
+.fan img{transition:transform .9s cubic-bezier(.2,1.2,.4,1)}
+.fan:not(.open) .a,.fan:not(.open) .c{transform:rotate(0) translateX(0)}
+.fan:not(.open) .a{left:23%}.fan:not(.open) .c{right:23%}
+.fan .a,.fan .c{transition:transform .9s cubic-bezier(.2,1.2,.4,1),left .9s cubic-bezier(.2,1.2,.4,1),right .9s cubic-bezier(.2,1.2,.4,1)}
+.fx{position:fixed;left:0;top:0;pointer-events:none;z-index:60;font:400 22px/1 "Gochi Hand",cursive}
+.flyer{position:fixed;z-index:60;pointer-events:none;border-radius:18px;object-fit:cover;box-shadow:0 14px 30px rgba(60,0,8,.3)}
+.trail{position:fixed;z-index:59;pointer-events:none;color:#FC8A2D;font-size:14px;animation:tr .8s ease-out forwards}
+@keyframes tr{to{opacity:0;transform:translateY(16px) scale(.3) rotate(90deg)}}
+.logo span{display:inline-block;animation:lb .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes lb{from{opacity:0;transform:translateY(-60%) rotate(-12deg)}}
+.b{transition:transform .15s,filter .15s}.b:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){.stage{transform:none!important}.glints,.trail{display:none}.mqt{transform:none!important}}
+</style>
+<script>
+{
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,$=id=>document.getElementById(id);
+/* disco glints on the mug */
+const g=$("glints");if(g&&!RM){g.innerHTML=Array.from({length:9},()=>`<i style="left:${24+Math.random()*28}%;top:${48+Math.random()*24}%;--s:${6+Math.random()*12}px;--d:${2.2+Math.random()*2.5}s;--dl:${Math.random()*3}s"></i>`).join("");}
+/* tilt */
+const st=$("stage");if(st&&!RM&&matchMedia("(pointer:fine)").matches){st.addEventListener("pointermove",e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;st.style.setProperty("--ry",(x*10)+"deg");st.style.setProperty("--rx",(-y*8)+"deg");});
+  st.addEventListener("pointerleave",()=>{st.style.setProperty("--ry","0deg");st.style.setProperty("--rx","0deg");});}
+/* logo bounce */
+document.querySelectorAll(".logo").forEach((l,k)=>{if(RM)return;l.innerHTML=[...l.textContent].map((c,i)=>`<span style="animation-delay:${k?0:i*35}ms">${c}</span>`).join("");});
+/* marquee with scroll velocity */
+const mq=$("mqt");let x=0,v=0,last=scrollY;
+function loop(){const d=scrollY-last;last=scrollY;v+=(Math.abs(d)*0.15-v)*0.1;x-=0.6+v;const w=mq.firstElementChild.offsetWidth;if(-x>w)x+=w;mq.style.transform=`translateX(${x}px)`;requestAnimationFrame(loop);}
+if(mq&&!RM)requestAnimationFrame(loop);
+/* fan opens when seen */
+const fan=document.querySelector(".fan");if(fan){if(RM)fan.classList.add("open");else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fan.classList.add("open");io.disconnect();}}),{threshold:.35});io.observe(fan);}}
+/* sparkle trail in the hero (desktop) */
+const hero=document.querySelector(".hero");let lt=0;
+if(hero&&!RM&&matchMedia("(pointer:fine)").matches)hero.addEventListener("pointermove",e=>{const n=performance.now();if(n-lt<45)return;lt=n;const s=document.createElement("span");s.className="trail";s.textContent="✦";s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";s.style.color=Math.random()<.5?"#FC8A2D":"#D9808C";document.body.appendChild(s);setTimeout(()=>s.remove(),820);});
+/* confetti + fly to bag */
+let lastPt={x:innerWidth/2,y:innerHeight/2};addEventListener("pointerdown",e=>lastPt={x:e.clientX,y:e.clientY},true);
+const bagEl=()=>{const d=$("dock");return d&&getComputedStyle(d).display!=="none"&&d.classList.contains("on")?d:$("bagBtn");};
+window.FX={
+ burst(el){if(RM)return;let o=lastPt;if(el){const r=el.getBoundingClientRect();o={x:r.left+r.width/2,y:r.top+r.height/2};}
+  const sym=["♡","✦","ⵣ","✦","♡"],cols=["#C42B34","#D9808C","#FC8A2D","#6B1A22"];
+  for(let i=0;i<16;i++){const s=document.createElement("span");s.className="fx";s.textContent=sym[i%sym.length];s.style.color=cols[i%cols.length];s.style.fontSize=(16+Math.random()*16)+"px";document.body.appendChild(s);
+   const a=Math.random()*Math.PI*2,dist=60+Math.random()*110;
+   s.animate([{transform:`translate(${o.x}px,${o.y}px) scale(.4)`,opacity:1},{transform:`translate(${o.x+Math.cos(a)*dist}px,${o.y+Math.sin(a)*dist-40}px) rotate(${Math.random()*360}deg) scale(1)`,opacity:1,offset:.6},{transform:`translate(${o.x+Math.cos(a)*dist*1.2}px,${o.y+Math.sin(a)*dist+40}px) scale(.6)`,opacity:0}],{duration:900+Math.random()*300,easing:"cubic-bezier(.2,.8,.3,1)"}).onfinish=()=>s.remove();}},
+ fly(img){if(RM||!img)return;const r=img.getBoundingClientRect(),t=bagEl().getBoundingClientRect(),c=document.createElement("img");c.src=img.currentSrc||img.src;c.className="flyer";
+  const sz=Math.min(r.width,220);Object.assign(c.style,{left:(r.left+r.width/2-sz/2)+"px",top:(r.top+r.height/2-sz/2)+"px",width:sz+"px",height:sz+"px"});document.body.appendChild(c);
+  const dx=t.left+t.width/2-(r.left+r.width/2),dy=t.top+t.height/2-(r.top+r.height/2);
+  c.animate([{transform:"translate(0,0) scale(1) rotate(0)",opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-120}px) scale(.6) rotate(-12deg)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.08) rotate(20deg)`,opacity:.4}],{duration:850,easing:"cubic-bezier(.5,0,.4,1)"}).onfinish=()=>c.remove();}
+};
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- the live mug ---------- */
+const GHOST=["MIMOUNT","ZOUBIDA","MARIAM","SOBEHA","KARIMA"];let gi=0;
+setInterval(()=>{if($("heroName").value.trim())return;gi=(gi+1)%GHOST.length;$("heroName").placeholder=GHOST[gi][0]+GHOST[gi].slice(1).toLowerCase();$("nameOn").dataset.v="";drawName();},1800);
+const VIEWS={heart:"img/cv-heart.jpg",woman:"img/cv-woman.jpg",side:"img/cv-side.jpg"};
+let view="heart",hq=1;
+function setView(v){view=v;$("mugImg").src=VIEWS[v];$("nameOn").style.display=v==="heart"?"flex":"none";
+  document.querySelectorAll(".sides button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));}
+document.querySelector(".sides").onclick=e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v)};
+function drawName(){
+  const raw=$("heroName").value.replace(/[^\p{L}\s'-]/gu,"").slice(0,12);if(raw!==$("heroName").value)$("heroName").value=raw;
+  const nm=raw.trim().toUpperCase(),el=$("nameOn"),shown=nm||GHOST[gi];
+  el.classList.toggle("ph",!nm);
+  const prev=el.dataset.v||"";el.dataset.v=nm;el.innerHTML=[...shown].map((c,i)=>{const nw=nm&&i>=prev.length&&nm.startsWith(prev)?" class=nw":"";return c===" "?"<span>&nbsp;</span>":`<span${nw}>${esc(c)}</span>`}).join("");
+  const W=$("stage").clientWidth;let fs=W*0.068;el.style.fontSize=fs+"px";
+  const max=W*0.33;if(el.scrollWidth>max){fs*=max/el.scrollWidth;el.style.fontSize=fs+"px";}
+  $("chars").textContent=raw.length+"/12";
+  $("heroPrice").textContent=((nm?28:25)*hq)+" €";
+  $("priceNote").textContent=nm?"with “"+nm+"” on it":"add a name for 3 € more";
+  if(nm&&view!=="heart")setView("heart");
+}
+$("heroName").addEventListener("input",drawName);
+new ResizeObserver(drawName).observe($("stage"));
+$("qm").onclick=()=>{hq=Math.max(1,hq-1);$("qv").textContent=hq;drawName()};
+$("qp").onclick=()=>{hq=Math.min(20,hq+1);$("qv").textContent=hq;drawName()};
+
+/* ---------- catalogue ---------- */
+const STK=[["st1","riffian-woman.png","Riffian woman"],["st2","coeur-disco-yaz.png","Disco heart"],["st3","wayaw-ata.png","Wayaw ata"],["st4","atay-theiere-disco.png","Disco teapot"],["st5","mlih.png","Mlih"],["st6","arif.png","Arif"]];
+const opts=STK.map(([id,,n])=>`<option value="${id}">${n}</option>`).join("");
+$("grid6").innerHTML=STK.map(([id,img,n])=>`<button type="button" class="g6" data-g="${id}" aria-pressed="false"><img src="img/${img}" alt=""><b>${n}</b></button>`).join("");
+function drawPicks(){const n=+$("pk").value,cur=[...document.querySelectorAll("#picks select")].map(x=>x.value);
+  if(n===6){$("picks").innerHTML=`<div class="all">All 6 designs are included.</div>`;}
+  else{$("picks").innerHTML=Array.from({length:n},(_,i)=>`<label for="pick${i}">${n===1?"Your sticker":"Sticker "+(i+1)}</label><select id="pick${i}">${opts}</select>`).join("");
+    document.querySelectorAll("#picks select").forEach((x,i)=>x.value=cur[i]||STK[i][0]);}
+  $("pkPrice").textContent=({1:"2.50 €",3:"6 €",6:"10 €"})[n];markGrid();}
+function markGrid(){const n=+$("pk").value,chosen=n===6?STK.map(x=>x[0]):[...document.querySelectorAll("#picks select")].map(x=>x.value);
+  document.querySelectorAll(".g6").forEach(g=>g.setAttribute("aria-pressed",chosen.includes(g.dataset.g)));}
+$("pk").onchange=drawPicks;$("picks").addEventListener("change",markGrid);
+let nextPick=0;
+$("grid6").onclick=e=>{const g=e.target.closest(".g6");if(!g)return;const sels=[...document.querySelectorAll("#picks select")];if(!sels.length)return;
+  sels[nextPick%sels.length].value=g.dataset.g;nextPick++;markGrid();};
+const openStk=()=>{nextPick=0;drawPicks();$("stkDlg").showModal();};
+$("openStk").onclick=$("openStk2").onclick=openStk;$("closeStk").onclick=()=>$("stkDlg").close();
+$("stkDlg").addEventListener("click",e=>{if(e.target===$("stkDlg"))$("stkDlg").close();});
+$("pickForm").addEventListener("submit",e=>{e.preventDefault();FX.burst($("pkAdd"));const n=+$("pk").value,ids=n===6?STK.map(x=>x[0]):[...document.querySelectorAll("#picks select")].map(x=>x.value);
+  ids.forEach(id=>{const[nm,img,p,st]=NAMES[id];const f=bag.find(x=>x.key===id);if(f)f.q++;else bag.push({key:id,img,name:nm,price:p,st,q:1});});
+  save();render();$("stkDlg").close();toast(ids.length===1?"Sticker added":ids.length+" stickers added");const b=$("bagBtn");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");});
+const POS=[
+ {id:"po1",n:"Riffian at heart",img:["po-heart.jpg"],d:"The disco heart with the ⵣ, on vanilla. Made for a bedroom wall or a desk corner."},
+ {id:"po2",n:"Atay o'clock",img:["po-atay.jpg","pom-atay-wall.jpg"],d:"The disco teapot on soft pink. For the kitchen, where atay always tastes better."},
+ {id:"po3",n:"Made with love by yemma",img:["po-yemma.jpg","pom-yemma.jpg"],d:"A tribute to yemma's kitchen, on vanilla. A sweet gift for your mother or a new home."}];
+const NB=[
+ {id:"nb1",n:"Atay o'clock",img:["nbc-atay.jpg","nbc-atay-back.jpg","nbm-atay.jpg","nbm-atay-inside.jpg"],d:"For tea-time thoughts and plans made over atay. The back lists what you'll write inside."},
+ {id:"nb2",n:"Mlih",img:["nbc-mlih.jpg","nbc-mlih-back.jpg"],d:"A gratitude book for the little things, the people you love and your good days."},
+ {id:"nb3",n:"Wayaw ata",img:["nbc-wayaw.jpg","nbc-wayaw-back.jpg"],d:"Big ideas only (and a few bad ones). For every wayaw ata of your day."}];
+const POSTER_SPECS=[["Size","A4, 21 × 29.7 cm"],["Print","Full colour, high resolution"],["Frame","Not included, fits any standard A4 frame"]];
+const NB_SPECS=[["Binding","Spiral, opens flat"],["Pages","Lined"],["Covers","Printed front and back"],["Price","Coming soon, reserve to be first in line"]];
+const card=(p,kind)=>`<article class="pc"><button class="im${kind==="nb"?" nbk":""}" data-open="${kind}:${p.id}" aria-label="See details of ${esc(p.n)}">${kind==="nb"?`<span class="bk"><img src="img/${p.img[1]}" alt="" loading="lazy"></span><span class="cov"><img src="img/${p.img[0]}" alt="${esc(p.n)} notebook" loading="lazy"></span>`:`<img src="img/${p.img[0]}" alt="${esc(p.n)}" loading="lazy">${p.img[1]?`<img class="alt" src="img/${p.img[1]}" alt="" loading="lazy">`:""}`}<span class="zoom">See details</span></button><h3>${esc(p.n)}</h3><div class="meta"><span>${kind==="po"?"14 € · A4":"Price soon"}</span><button class="b${kind==="nb"?" ghost":""}" data-open="${kind}:${p.id}">Details</button></div></article>`;
+$("posterGrid").innerHTML=POS.map(p=>card(p,"po")).join("");
+$("nbGrid").innerHTML=NB.map(p=>card(p,"nb")).join("");
+const NAMES={};STK.forEach(([id,img,n])=>NAMES[id]=[n+" sticker",img,2.5,1]);POS.forEach(p=>NAMES[p.id]=[p.n+" poster",p.img[0],14,0]);NB.forEach(p=>NAMES[p.id]=[p.n+" notebook",p.img[0],null,0]);
+
+/* ---------- bag ---------- */
+let bag=[];try{bag=JSON.parse(localStorage.getItem("da_bag3")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("da_bag3",JSON.stringify(bag))}catch(e){}};
+function add(it,q=1,msg){FX.burst();const f=bag.find(x=>x.key===it.key);if(f)f.q+=q;else bag.push({...it,q});save();render();
+  const b=$("bagBtn");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");toast(msg||"Added to your bag");}
+$("heroAdd").onclick=e=>{FX.fly($("mugImg"));const nm=$("heroName").value.trim().toUpperCase();
+  add({key:"mug|"+nm,img:"cv-heart.jpg",name:nm?`Mug with “${nm}”`:"Mug without a name",price:nm?28:25},hq,nm?`Mug with “${nm}” added`:"Mug added");
+  hq=1;$("qv").textContent=1;drawName();};
+document.addEventListener("click",e=>{
+  const s=e.target.closest("[data-st],[data-po],[data-nb]");if(!s)return;
+  const id=s.dataset.st||s.dataset.po||s.dataset.nb,[n,img,p,st]=NAMES[id];
+  add({key:id,img,name:n,price:p,st},1,s.dataset.nb?"Notebook reserved in your bag":undefined);
+  if(s.dataset.st){const t=$("t-"+id);t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop");}
+});
+const BR={book:["Riffian Bride planner, printed notebook",30],pdf:["Riffian Bride planner, printable PDF",10],ipad:["Riffian Bride planner, iPad",12]};
+$("addBride").onclick=()=>{FX.fly(document.querySelector(".fan .m"));const v=document.querySelector("input[name=bv]:checked").value;add({key:"bride|"+v,img:"bride-cover.jpg",name:BR[v][0],price:BR[v][1]});};
+
+/* flipbook */
+const FP=Array.from({length:12},(_,i)=>`img/flip2/p${i+1}.jpg`),FPN=[1,3,4,6,11,17,18,19,25,27,30,32],FPL=["The cover","The verse and the dua","Contents","Countdown","Guest list, one line per family","Seating plan","Henna night","My outfits","Bridal bag","Lined notes","Dotted notes","The back cover"];let fi=0,busy=false;
+function fdraw(){$("fCount").textContent=`${FPL[fi]} · page ${FPN[fi]} of 32`;$("fPrev").disabled=fi===0;$("fNext").disabled=fi===FP.length-1;
+  [...$("fThumbs").children].forEach((b,i)=>b.setAttribute("aria-current",i===fi));}
+$("fThumbs").innerHTML=FP.map((u,i)=>`<button aria-label="Page ${FPN[i]}" data-fi="${i}"><img src="${u}" alt="" loading="lazy"></button>`).join("");
+function fshow(n){if(busy||n===fi||n<0||n>=FP.length)return;const im=$("pgA"),d=n>fi?"next":"prev";
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){fi=n;im.src=FP[fi];fdraw();return;}
+  busy=true;im.className="out-"+d;setTimeout(()=>{fi=n;im.src=FP[fi];im.className="in-"+d;fdraw();setTimeout(()=>{im.className="";busy=false;},330);},280);}
+const openFlip=()=>{fi=0;$("pgA").src=FP[0];fdraw();$("flipDlg").showModal();FP.forEach(u=>{const i=new Image();i.src=u;});};
+$("openFlip").onclick=openFlip;document.querySelector(".fan").onclick=openFlip;
+$("fPrev").onclick=()=>fshow(fi-1);$("fNext").onclick=()=>fshow(fi+1);$("closeFlip").onclick=()=>$("flipDlg").close();
+$("fThumbs").onclick=e=>{const b=e.target.closest("button");if(b)fshow(+b.dataset.fi);};
+$("flipDlg").addEventListener("keydown",e=>{if(e.key==="ArrowRight")fshow(fi+1);if(e.key==="ArrowLeft")fshow(fi-1);});
+let sx=null;$("fpage").addEventListener("pointerdown",e=>sx=e.clientX);$("fpage").addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx;if(Math.abs(dx)>40)fshow(dx<0?fi+1:fi-1);sx=null;});
+$("flipAdd").onclick=()=>{$("flipDlg").close();document.querySelector("input[name=bv][value=book]").checked=true;add({key:"bride|book",img:"bride-cover.jpg",name:BR.book[0],price:30});};
+let pdCur=null,pdQ=1;
+function openPd(kind,id){const p=(kind==="po"?POS:NB).find(x=>x.id===id);pdCur={kind,p};pdQ=1;$("pdq").textContent=1;
+  $("pdTitle").textContent=p.n+(kind==="po"?" poster":" notebook");$("pdPrice").textContent=kind==="po"?"14 €":"Price soon";$("pdDesc").textContent=p.d;
+  $("pdSpec").innerHTML=(kind==="po"?POSTER_SPECS:NB_SPECS).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("");
+  $("pdAdd").textContent=kind==="po"?"Add to bag":"Reserve";
+  $("pdThumbs").innerHTML=p.img.length>1?p.img.map((im,i)=>`<button data-im="${im}" aria-pressed="${i===0}" aria-label="View ${i+1}"><img src="img/${im}" alt=""></button>`).join(""):"";
+  $("pdImg").src="img/"+p.img[0];$("pdImg").alt=p.n;$("pdDlg").showModal();}
+document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){const[k,id]=o.dataset.open.split(":");openPd(k,id);}});
+$("pdThumbs").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("pdImg").src="img/"+b.dataset.im;[...$("pdThumbs").children].forEach(x=>x.setAttribute("aria-pressed",x===b));};
+$("closePd").onclick=()=>$("pdDlg").close();$("pdDlg").addEventListener("click",e=>{if(e.target===$("pdDlg"))$("pdDlg").close();});
+$("pdm").onclick=()=>{pdQ=Math.max(1,pdQ-1);$("pdq").textContent=pdQ};$("pdp").onclick=()=>{pdQ=Math.min(20,pdQ+1);$("pdq").textContent=pdQ};
+$("pdAdd").onclick=()=>{const{kind,p}=pdCur,[n,img,pr,st]=NAMES[p.id];FX.fly($("pdImg"));add({key:p.id,img,name:n,price:pr,st},pdQ,kind==="nb"?"Notebook reserved in your bag":undefined);$("pdDlg").close();};
+function stickerCost(n,withOther){const c=[0];for(let i=1;i<=n;i++){let v=c[i-1]+2.5;if(i>=3)v=Math.min(v,c[i-3]+6);if(i>=6)v=Math.min(v,c[i-6]+10);c[i]=v;}return withOther?Math.min(c[n],1.5*n):c[n];}
+const fmt=x=>(Math.round(x*100)/100).toFixed(Number.isInteger(Math.round(x*100)/100)?0:2)+" €";
+function totals(){const sub=bag.reduce((s,c)=>s+(c.price||0)*c.q,0),n=bag.filter(c=>c.st).reduce((s,c)=>s+c.q,0),other=bag.some(c=>!c.st);
+  const disc=Math.round((n*2.5-stickerCost(n,other))*100)/100;return{sub,disc,tot:sub-disc,count:bag.reduce((s,c)=>s+c.q,0),addon:other&&n>0};}
+function render(){
+  const t=totals();$("count").textContent=t.count;
+  $("lines").innerHTML=bag.length?bag.map((c,i)=>`<div class="ln"><img src="img/${c.img}" alt=""><div><b>${esc(c.name)}</b><small>${c.price==null?"price soon":fmt(c.price)}</small></div><div class="lq"><button data-i="${i}" data-d="-1" aria-label="One less">−</button><span>${c.q}</span><button data-i="${i}" data-d="1" aria-label="One more">+</button></div></div>`).join("")
+   :`<div class="empty"><h3>Your bag is empty</h3><p>Start with the mug: write your name and watch it appear.</p><a class="b" href="#mug" id="goMug">Write my name</a></div>`;
+  const dn=$("done").classList.contains("on");$("lines").hidden=dn;$("sum").hidden=$("resForm").hidden=!bag.length||dn;
+  $("sub").textContent=fmt(t.sub);$("tot").textContent=fmt(t.tot);$("discRow").hidden=!t.disc;$("disc").textContent="−"+fmt(t.disc);$("discLbl").textContent=t.addon?"Stickers at 1.50 € with your order":"Sticker pack price";
+  $("tba").hidden=!bag.some(c=>c.price==null);
+  
+  $("dock").classList.toggle("on",t.count>0&&!$("sheet").classList.contains("on"));
+  $("dockN").textContent=t.count+(t.count>1?" items":" item");$("dockT").textContent=fmt(t.tot);
+}
+$("lines").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b){const i=+b.dataset.i;bag[i].q+=+b.dataset.d;if(bag[i].q<1)bag.splice(i,1);save();render();}
+  if(e.target.id==="goMug")openBag(false);});
+function openBag(o){$("sheet").classList.toggle("on",o);$("veil").classList.toggle("on",o);$("sheet").setAttribute("aria-hidden",!o);
+  if(!o&&$("done").classList.contains("on")){$("done").classList.remove("on");$("resForm").style.display="";}
+  $("fall").classList.remove("on");render();if(o)setTimeout(()=>$("closeBag").focus(),50);}
+$("bagBtn").onclick=$("dockBtn").onclick=()=>openBag(true);$("closeBag").onclick=$("veil").onclick=()=>openBag(false);
+addEventListener("keydown",e=>{if(e.key==="Escape")openBag(false)});
+
+function orderText(){const t=totals();let s="Salam! I'd like to reserve from da_creation_rf:\n";bag.forEach(c=>s+=`• ${c.q} × ${c.name} (${c.price==null?"price soon":fmt(c.price*c.q)})\n`);if(t.disc)s+=`Sticker price: −${fmt(t.disc)}\n`;s+=`Total: ${fmt(t.tot)}`;
+  const n=$("rName").value.trim();if(n)s+=`\nName: ${n}`;const c=$("rCity").value.trim();if(c)s+=`\nCity: ${c}`;const m=$("rNote").value.trim();if(m)s+=`\nNote: ${m}`;return s;}
+$("resForm").addEventListener("submit",async e=>{e.preventDefault();
+  if(!$("rName").value.trim()){$("err").textContent="Add your first name so I know who you are.";$("rName").focus();return;}
+  if(!$("rContact").value.trim()){$("err").textContent="Add your Instagram, TikTok or email so I can reach you.";$("rContact").focus();return;}
+  $("err").textContent="";$("reserve").disabled=true;$("reserve").textContent="Reserving…";
+  const t=totals(),body=new URLSearchParams({"form-name":"reservations",name:$("rName").value.trim(),contact:$("rContact").value.trim(),city:$("rCity").value.trim(),order:bag.map(c=>`${c.q} x ${c.name}`).join("\n"),total:fmt(t.tot),lang:document.documentElement.lang,note:$("rNote").value.trim()});
+  let ok=false;try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});ok=r.ok;}catch(err){}
+  $("reserve").disabled=false;$("reserve").textContent="Reserve my bag";
+  if(ok){bag=[];save();$("resForm").style.display="none";$("done").classList.add("on");$("resForm").reset();render();}
+  else{$("fall").classList.add("on");$("fall").scrollIntoView({behavior:"smooth",block:"end"});}
+});
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(orderText());toast("Copied, paste it in my DMs");}catch(e){$("rNote").value=orderText();$("rNote").select();toast("Select the text and copy it");}};
+$("share").onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]);toast("Link copied, send it to a friend");}catch(e){toast("Copy the link from the address bar");}};
+let tt;function toast(m){const el=$("toast");el.textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),1900);}
+
+setView("heart");drawName();render();
+}
+</script>
+<script src="i18n.js"></script>
+<script>
+{
+const D=window.DA_I18N||{},P=window.DA_PAT||[],IDX={fr:0,es:1,de:2,nl:3},LANGS=["en","fr","es","de","nl"];
+const PG={fr:(n)=>`page ${n} sur 32`,es:(n)=>`página ${n} de 32`,de:(n)=>`Seite ${n} von 32`,nl:(n)=>`pagina ${n} van 32`};
+const EACH={fr:"l'unité",es:"cada una",de:"pro Stück",nl:"per stuk"};
+let L="en";try{L=localStorage.getItem("da_lang")||""}catch(e){}
+if(!LANGS.includes(L)){const n=(navigator.language||"en").slice(0,2).toLowerCase();L=LANGS.includes(n)?n:"en";}
+function trCore(k){if(L==="en")return k;const i=IDX[L];if(D[k])return D[k][i];
+  for(const[re,a]of P){const m=k.match(re);if(!m)continue;
+    if(String(re)===String(/^(.+) · page (\d+) of 32$/))return trCore(m[1])+" · "+PG[L](m[2]);
+    if(String(re)===String(/^(\d+(?:\.\d+)?) € each$/))return m[1]+" € "+EACH[L];
+    return k.replace(re,a[i]);}
+  return k;}
+function tr(s){const k=s.trim();if(!k||!/[A-Za-z0-9]/.test(k))return s;let r=trCore(k);if(L!=="en")r=r.replace(/(\d)\.(\d{2})(?=\s?€)/g,"$1,$2");return r===k?s:s.replace(k,r);}
+const SKIP="script,style,#nameOn,.mqt,.logo,.lang,[data-noi18n]";
+function walk(fn){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const p=n.parentElement;if(p&&!p.closest(SKIP))fn(n);}}
+function proc(){obs.disconnect();
+  walk(n=>{const c=n.nodeValue;if(n.__tr===c)return;n.__en=c;const t=tr(c);n.__tr=t;if(t!==c)n.nodeValue=t;});
+  document.querySelectorAll("[placeholder],[aria-label],img[alt]").forEach(e=>{if(e.closest(SKIP)&&!e.matches("#heroName"))return;e.__a=e.__a||{};e.__t=e.__t||{};
+    for(const a of["placeholder","aria-label","alt"]){const v=e.getAttribute(a);if(v==null||e.__t[a]===v)continue;if(e.id==="heroName"&&a==="placeholder")continue;e.__a[a]=v;const t=tr(v);e.__t[a]=t;if(t!==v)e.setAttribute(a,t);}});
+  obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","alt"]});}
+let q=0;const obs=new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;proc();});});
+function setLang(l){L=l;try{localStorage.setItem("da_lang",l)}catch(e){}document.documentElement.lang=l;
+  obs.disconnect();walk(n=>{if(n.__en!=null&&n.nodeValue===n.__tr){n.nodeValue=n.__en;}n.__tr=undefined;});
+  document.querySelectorAll("[placeholder],[aria-label],img[alt]").forEach(e=>{if(!e.__a)return;for(const a in e.__a){if(e.getAttribute(a)===e.__t[a])e.setAttribute(a,e.__a[a]);}e.__t={};});
+  proc();const s=document.getElementById("lang");if(s)s.value=l;}
+document.getElementById("lang").onchange=e=>setLang(e.target.value);
+setLang(L);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
